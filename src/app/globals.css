@@ -1,0 +1,676 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #102b15;
+  --color-brand-100: #16391b;
+  --color-brand-500: #18c425;
+  --color-brand-600: #13a51e;
+  --color-brand-700: #108719;
+  --color-surface: #000000;
+  --color-ink: #ffffff;
+}
+
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+:root {
+  color-scheme: dark;
+
+  --background: #000000;
+  --foreground: #ffffff;
+
+  --primary: #18c425;
+  --primary-hover: #35e443;
+
+  --surface: #151515;
+  --surface-secondary: #1c1c1c;
+  --surface-image: #1e1e1e;
+  --surface-sidebar: #121212;
+
+  --border: #292929;
+  --border-hover: #404040;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #929292;
+
+  --success: #18c425;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+}
+
+/* ========================================
+   BASE STYLE
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: #000000;
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.container-store {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-store {
+    padding-inline: 32px;
+  }
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #383838;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   REUSABLE COMPONENTS
+======================================== */
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl px-5 py-3 text-sm font-bold
+    transition-all duration-300 disabled:opacity-50;
+
+    background-color: var(--primary);
+    color: #000000;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    box-shadow: 0 0 18px rgba(24, 196, 37, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl border px-5 py-3 text-sm font-semibold
+    transition-all duration-300;
+
+    background-color: #1c1c1c;
+    border-color: #343434;
+    color: #ffffff;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: rgba(24, 196, 37, 0.08);
+  }
+
+  .form-input {
+    @apply mt-2 w-full min-w-0 rounded-xl border
+    px-4 py-3 text-sm outline-none;
+
+    background-color: var(--surface-secondary);
+    border-color: #333333;
+    color: #ffffff;
+  }
+
+  .form-input::placeholder {
+    color: #858585;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(24, 196, 37, 0.1);
+  }
+
+  .form-label {
+    @apply block text-sm font-medium;
+
+    color: #e5e5e5;
+  }
+
+  .store-card {
+    @apply rounded-2xl border p-5 md:p-7;
+
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .page-title {
+    @apply text-2xl font-bold tracking-tight md:text-3xl;
+
+    color: #ffffff;
+  }
+
+  .section-title {
+    @apply text-lg font-bold md:text-xl;
+
+    color: #ffffff;
+  }
+
+  .error-message {
+    @apply rounded-xl border p-4 text-sm;
+
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+  }
+
+  .success-message {
+    @apply rounded-xl border p-4 text-sm;
+
+    background-color: rgba(24, 196, 37, 0.1);
+    border-color: rgba(24, 196, 37, 0.25);
+    color: #4ade80;
+  }
+}
+
+/* ========================================
+   DARK THEME SURFACES
+======================================== */
+
+main .bg-white:not(footer *) {
+  background-color: #151515;
+}
+
+main .bg-gray-50 {
+  background-color: #1e1e1e;
+}
+
+main .bg-gray-100 {
+  background-color: #222222;
+}
+
+main .bg-gray-200 {
+  background-color: #2a2a2a;
+}
+
+main .bg-slate-950 {
+  background-color: #121212;
+}
+
+main .bg-slate-900 {
+  background-color: #151515;
+}
+
+main .bg-slate-800 {
+  background-color: #252525;
+}
+
+main .hover\:bg-gray-50:hover {
+  background-color: #252525;
+}
+
+main .hover\:bg-gray-100:hover {
+  background-color: #292929;
+}
+
+/* ========================================
+   TEXT COLORS
+======================================== */
+
+main .text-gray-950,
+main .text-gray-900,
+main .text-gray-800,
+main .text-slate-950,
+main .text-slate-900 {
+  color: #ffffff;
+}
+
+main .text-gray-700,
+main .text-slate-700 {
+  color: #e5e5e5;
+}
+
+main .text-gray-600,
+main .text-slate-600 {
+  color: #c5c5c5;
+}
+
+main .text-gray-500,
+main .text-slate-500 {
+  color: #a3a3a3;
+}
+
+main .text-gray-400 {
+  color: #929292;
+}
+
+main .text-gray-300 {
+  color: #b5b5b5;
+}
+
+/* ========================================
+   BORDERS
+======================================== */
+
+main .border-gray-100,
+main .border-gray-200,
+main .border-gray-300,
+main .border-slate-100,
+main .border-slate-200 {
+  border-color: #292929;
+}
+
+main .divide-gray-100 > :not(:last-child),
+main .divide-gray-200 > :not(:last-child) {
+  border-color: #292929;
+}
+
+main hr {
+  border-color: #292929;
+}
+
+/* ========================================
+   GREEN PRIMARY THEME
+======================================== */
+
+main .text-green-600,
+main .text-green-700,
+main .text-green-800 {
+  color: #18c425;
+}
+
+main .bg-green-50 {
+  background-color: rgba(24, 196, 37, 0.08);
+}
+
+main .bg-green-100 {
+  background-color: rgba(24, 196, 37, 0.14);
+}
+
+main .bg-green-600 {
+  background-color: #18c425;
+  color: #000000;
+}
+
+main .bg-green-700 {
+  background-color: #13a51e;
+}
+
+main .border-green-100,
+main .border-green-200 {
+  border-color: rgba(24, 196, 37, 0.25);
+}
+
+main .border-green-500,
+main .border-green-600 {
+  border-color: #18c425;
+}
+
+main .hover\:text-green-700:hover {
+  color: #18c425;
+}
+
+main .hover\:bg-green-50:hover {
+  background-color: rgba(24, 196, 37, 0.1);
+}
+
+main .hover\:border-green-600:hover {
+  border-color: #18c425;
+}
+
+/* ========================================
+   INPUT AND SELECT
+======================================== */
+
+main input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+main textarea,
+main select {
+  background-color: #1c1c1c;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+  color: #858585;
+}
+
+main input:focus,
+main textarea:focus,
+main select:focus {
+  border-color: #18c425;
+}
+
+main select option {
+  background-color: #1c1c1c;
+  color: #ffffff;
+}
+
+main input[type="checkbox"],
+main input[type="radio"] {
+  accent-color: #18c425;
+}
+
+main input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #18c425;
+  color: #000000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main input[type="file"]::file-selector-button:hover {
+  background-color: #35e443;
+}
+
+main input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #1c1c1c inset;
+}
+
+/* ========================================
+   PRODUCT CARDS
+======================================== */
+
+#produk h2 {
+  color: #ffffff;
+}
+
+#produk article {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+#produk article:hover {
+  border-color: #18c425;
+  box-shadow: 0 0 22px rgba(24, 196, 37, 0.18);
+}
+
+/* ========================================
+   SHOPPING CART
+======================================== */
+
+main article.store-card {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+main article.store-card:hover {
+  border-color: #414141;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+main article.store-card strong {
+  color: #18c425;
+}
+
+main article.store-card button:not(:disabled):hover {
+  background-color: #292929;
+}
+
+main aside.store-card {
+  background-color: #151515;
+  border-color: #292929;
+}
+
+/* ========================================
+   CHECKOUT
+======================================== */
+
+main label.border {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+main label.border:hover {
+  border-color: #18c425;
+}
+
+main label:has(input[type="radio"]:checked) {
+  background-color: rgba(24, 196, 37, 0.09);
+  border-color: #18c425;
+}
+
+/* ========================================
+   STATUS COLORS
+======================================== */
+
+main .bg-amber-50,
+main .bg-amber-100,
+main .bg-yellow-100 {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+main .text-amber-600,
+main .text-amber-700,
+main .text-amber-800,
+main .text-yellow-700 {
+  color: #fbbf24;
+}
+
+main .bg-red-50,
+main .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+main .text-red-500,
+main .text-red-600,
+main .text-red-700 {
+  color: #f87171;
+}
+
+main .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+main .bg-blue-50,
+main .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+main .text-blue-600,
+main .text-blue-700 {
+  color: #60a5fa;
+}
+
+main .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.15);
+}
+
+main .text-purple-700 {
+  color: #c084fc;
+}
+
+/* ========================================
+   ADMIN DASHBOARD
+======================================== */
+
+main aside.bg-slate-950 {
+  background-color: #121212;
+  border: 1px solid #292929;
+}
+
+main aside button.bg-\[\#76B900\] {
+  background-color: #18c425;
+  color: #000000;
+}
+
+main aside button:hover:not(:disabled) {
+  border-color: #18c425;
+}
+
+/* ========================================
+   ADMIN TABLE
+======================================== */
+
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #151515;
+  color: #ffffff;
+}
+
+main table thead,
+main table thead.bg-gray-50 {
+  background-color: #202020;
+}
+
+main table th {
+  padding: 16px;
+  color: #b5b5b5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+main table td {
+  padding: 16px;
+  color: #e5e5e5;
+}
+
+main table tbody tr {
+  border-color: #292929;
+  transition: background-color 200ms ease;
+}
+
+main table tbody tr:hover {
+  background-color: #202020;
+}
+
+/* ========================================
+   HERO BANNER BUTTON
+======================================== */
+
+main section[aria-label="Promosi utama"] a.bg-white {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+main section[aria-label="Promosi utama"] a.bg-white:hover {
+  background-color: #e5e5e5;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer.bg-slate-950 {
+  background-color: #0d0d0d;
+  border-top: 1px solid #262626;
+}
+
+footer .text-\[\#76B900\] {
+  color: #18c425;
+}
+
+/* ========================================
+   RESPONSIVE AND ACCESSIBILITY
+======================================== */
+
+@media (max-width: 640px) {
+  .container-store {
+    padding-inline: 16px;
+  }
+
+  .store-card {
+    padding: 18px;
+  }
+
+  main table th,
+  main table td {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
